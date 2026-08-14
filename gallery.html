@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | Coffee Inn Homestay</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #464933;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: #ffffff;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #5a5a3d;
+            height: 50px;
+            width: auto;
+        }
+        .logo img {
+            height: 50px;
+            width: auto;
+            display: block;
+        }
+        
+        .nav-links {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .nav-links li {
+            position: relative;
+        }
+        
+        .nav-links li a {
+            padding: 0.75rem 1rem;
+            display: block;
+            color: #5a5a3d;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border-radius: 4px;
+        }
+        
+        .nav-links li a:hover,
+        .nav-links li a:focus {
+            background-color: #f0f1e8;
+            color: #3a4a1a;
+        }
+        
+        .nav-links li a.active {
+            background-color: #f0f1e8;
+        }
+        
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            padding: 0.5rem;
+            z-index: 1001;
+        }
+        
+        .menu-toggle .bar {
+            height: 3px;
+            width: 25px;
+            background-color: #5a5a3d;
+            margin: 3px 0;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+        
+        /* Gallery Styles */
+        .gallery-hero {
+            height: 40vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), 
+                        url('assets/gallery-hero.jpg') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-bottom: 3rem;
+        }
+        
+        .gallery-hero h1 {
+            font-size: 3rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .gallery-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem 4rem;
+        }
+        
+        .gallery-categories {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .category-btn {
+            padding: 0.5rem 1.5rem;
+            background-color: #f0f1e8;
+            color: #5a5a3d;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .category-btn:hover,
+        .category-btn.active {
+            background-color: #7a7a52;
+            color: white;
+            border-color: #5a5a3d;
+        }
+        
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .photo-item, .video-item {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            aspect-ratio: 4/3;
+            cursor: pointer;
+        }
+        
+        .photo-item:hover, .video-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .photo-item img, .video-thumbnail {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        
+        .photo-item:hover img, .video-item:hover .video-thumbnail {
+            transform: scale(1.05);
+        }
+        
+        .photo-caption, .video-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+            color: white;
+            padding: 1rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .photo-item:hover .photo-caption,
+        .video-item:hover .video-caption {
+            opacity: 1;
+        }
+        
+        /* Video specific styles */
+        .video-play-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 3rem;
+            opacity: 0.8;
+            transition: all 0.3s ease;
+            text-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+        
+        .video-item:hover .video-play-icon {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+        
+        /* Lightbox Styles */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90%;
+            text-align: center;
+        }
+        
+        .lightbox-content img {
+            max-width: 100%;
+            max-height: 90vh;
+            display: block;
+            margin: 0 auto;
+        }
+        
+        .lightbox-video {
+            width: 80%;
+            max-width: 800px;
+            height: auto;
+            max-height: 80vh;
+        }
+        
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+        
+        .lightbox-nav {
+            position: absolute;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        
+        .lightbox-nav button {
+            background: rgba(255,255,255,0.3);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        
+        .lightbox-nav button:hover {
+            background: rgba(255,255,255,0.5);
+        }
+        
+        /* Footer Styles */
+        .custom-footer {
+            background-color: #12100E;
+            color: #EFE2C8;
+            padding: 60px 20px;
+            font-family: 'Georgia', serif;
+            text-align: center;
+        }
+        
+        .footer-logo {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .footer-tagline {
+            font-size: 16px;
+            margin-bottom: 30px;
+            color: #EFE2C8;
+        }
+        
+        .footer-nav {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .footer-nav a {
+            color: #EFE2C8;
+            text-decoration: none;
+            font-size: 16px;
+            transition: opacity 0.3s;
+        }
+        
+        .footer-nav a:hover {
+            opacity: 0.7;
+        }
+        
+        .footer-social {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-social a {
+            color: #EFE2C8;
+            font-size: 20px;
+            transition: opacity 0.3s;
+        }
+        
+        .footer-social a:hover {
+            opacity: 0.7;
+        }
+        
+        .footer-bottom {
+            font-size: 14px;
+            color: #EFE2C8;
+            opacity: 0.8;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 0;
+                left: -100%;
+                width: 80%;
+                height: 100vh;
+                background-color: #ffffff;
+                flex-direction: column;
+                justify-content: center;
+                align-items: flex-start;
+                padding: 2rem;
+                transition: left 0.3s ease;
+                box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+                z-index: 1000;
+                gap: 1rem;
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-links li {
+                width: 100%;
+            }
+            
+            .nav-links li a {
+                padding: 1rem;
+                border-bottom: 1px solid #f0f1e8;
+                border-radius: 0;
+            }
+            
+            .menu-toggle {
+                display: flex;
+            }
+            
+            .menu-toggle.active .bar:nth-child(1) {
+                transform: translateY(6px) rotate(45deg);
+            }
+            
+            .menu-toggle.active .bar:nth-child(2) {
+                opacity: 0;
+            }
+            
+            .menu-toggle.active .bar:nth-child(3) {
+                transform: translateY(-6px) rotate(-45deg);
+            }
+            
+            .gallery-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .photo-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .lightbox-video {
+                width: 90%;
+            }
+            
+            .video-play-icon {
+                font-size: 2rem;
+            }
+            
+            .footer-nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .footer-social {
+                gap: 20px;
+            }
+            
+            .footer-logo {
+                font-size: 28px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .photo-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .gallery-hero {
+                height: 30vh;
+            }
+            
+            .gallery-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .lightbox-video {
+                width: 95%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo" style="font-size: 0; line-height: 0;">
+                <img src="assets/logo.jpg" alt="Coffee Inn Logo" style="height: 50px; width: auto; display: block;" />
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="gallery.html" class="active"><i class="fas fa-camera"></i> Gallery</a></li>
+            </ul>
+            <div class="menu-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </nav>
+    </header>
+
+    <section class="gallery-hero">
+        <h1>Our Gallery</h1>
+    </section>
+
+    <div class="gallery-container">
+        <div class="gallery-categories">
+            <button class="category-btn active" data-category="all">All Media</button>
+            <button class="category-btn" data-category="rooms">Rooms</button>
+            <button class="category-btn" data-category="cottages">Cottages</button>
+            <button class="category-btn" data-category="activities">Activities</button>
+            <button class="category-btn" data-category="nature">Nature</button>
+            <button class="category-btn" data-category="videos">Videos</button>
+        </div>
+
+        <div class="photo-grid">
+            <!-- Room Photos -->
+            <div class="photo-item" data-category="rooms">
+                <img src="photos/room/IMG-20250613-WA0022.jpg" alt="Cozy Room">
+            </div>
+            <div class="photo-item" data-category="rooms">
+                <img src="photos/room/IMG-20250613-WA0023.jpg" alt="Comfortable Bed">
+            </div>
+            <div class="photo-item" data-category="rooms">
+                <img src="photos/room/IMG-20250613-WA0024.jpg" alt="Spacious Interior">
+            </div>
+            <div class="photo-item" data-category="rooms">
+                <img src="photos/room/IMG-20250613-WA0033.jpg" alt="Modern Design">
+            </div>
+            <div class="photo-item" data-category="rooms">
+                <img src="photos/room/IMG-20250613-WA0034.jpg" alt="Comfortable bed">
+            </div>
+
+            <!-- Cottage Photos -->
+            <div class="photo-item" data-category="cottages">
+                <img src="photos/photos/IMG-20250613-WA0047.jpg" alt="Cottage Exterior">
+            </div>
+            <div class="photo-item" data-category="cottages">
+                <img src="photos/photos/IMG-20250613-WA0021.jpg" alt="Cottage view">
+            </div>
+            <div class="photo-item" data-category="cottages">
+                <img src="photos/photos/IMG-20250613-WA0059.jpg" alt="Homestay">
+            </div>
+            <div class="photo-item" data-category="cottages">
+                <img src="photos/photos/IMG-20250613-WA0060.jpg" alt="Play ground">
+            </div>
+            <div class="photo-item" data-category="cottages">
+                <img src="photos/photos/IMG-20250613-WA0068.jpg" alt="Tent inside view">
+            </div>
+            <div class="photo-item" data-category="cottages">
+                <img src="photos/photos/IMG-20250613-WA0069.jpg" alt="Tent stay">
+            </div>
+            <div class="photo-item" data-category="cottages">
+                <img src="photos/photos/IMG-20250613-WA0070.jpg" alt="Tent stay">
+            </div>
+            <div class="photo-item" data-category="cottages">
+                <img src="photos/photos/WhatsApp Image 2025-06-15 at 21.18.51_178d8e11.jpg" alt="Restaurent">
+            </div>
+            <div class="photo-item" data-category="cottages">
+                <img src="photos/photos/WhatsApp Image 2025-06-15 at 21.24.17_181e5c26.jpg" alt="cottages">
+            </div>
+            <div class="photo-item" data-category="cottages">
+                <img src="photos/photos/IMG-20250613-WA0065.jpg" alt="Homestay">
+            </div>
+            <div class="photo-item" data-category="cottages">
+                <img src="photos/photos/cottage1.jpg" alt="Cottage">
+            </div>
+            <div class="photo-item" data-category="cottages">
+                <img src="photos/photos/cottage2.jpg" alt="Room Veiw">
+            </div>
+            <div class="photo-item" data-category="cottages">
+                <img src="photos/photos/cottage 3.jpg" alt="Garden">
+            </div>
+            <div class="photo-item" data-category="cottages">
+                <img src="photos/photos/cottage4.jpg" alt="washroom">
+            </div>
+            <div class="photo-item" data-category="cottages">
+                <img src="photos/photos/cottage6.jpg" alt="ROom view">
+            </div>
+            <div class="photo-item" data-category="cottages">
+                <img src="photos/photos/cottage7.jpg" alt="ROom view">
+            </div>
+            <div class="photo-item" data-category="cottages">
+                <img src="photos/photos/cottage 8.jpg" alt="ROom view">
+            </div>
+            <div class="photo-item" data-category="cottages">
+                <img src="photos/photos/cottage9.jpg" alt="ROom view">
+            </div>
+            <div class="photo-item" data-category="cottages">
+                <img src="photos/photos/cottage10.jpg" alt="ROom view">
+            </div>
+            <div class="photo-item" data-category="cottages">
+                <img src="photos/photos/cottage11.jpg" alt="ROom view">
+            </div>
+            <div class="photo-item" data-category="cottages">
+                <img src="photos/photos/cottage12.jpg" alt="ROom view">
+            </div>
+            <div class="photo-item" data-category="cottages">
+                <img src="photos/photos/cottage13.jpg" alt="ROom view">
+            </div>
+
+
+            <!-- Activity Photos -->
+            <div class="photo-item" data-category="activities">
+                <img src="photos/photos/IMG-20250613-WA0049.jpg" alt="Mud Volleyball">
+            </div>
+            <div class="photo-item" data-category="activities">
+                <img src="photos/photos/IMG-20250613-WA0048.jpg" alt="Tug of war">
+            </div>
+            <div class="photo-item" data-category="activities">
+                <img src="photos/photos/Camfire.jpg" alt="Camfire">
+            </div>
+            <div class="photo-item" data-category="activities">
+                <img src="photos/photos/IMG-20250613-WA0052.jpg" alt="Swing">
+            </div>
+            <div class="photo-item" data-category="activities">
+                <img src="photos/photos/IMG-20250613-WA0055.jpg" alt="Boating">
+            </div>
+            <div class="photo-item" data-category="activities">
+                <img src="photos/photos/Activities tug of war.jpg" alt="Boating">
+            </div>
+            <div class="photo-item" data-category="activities">
+                <img src="photos/photos/IMG-20250613-WA0057.jpg" alt="Swing">
+            </div>
+            <div class="photo-item" data-category="activities">
+                <img src="photos/photos/WhatsApp Image 2025-06-15 at 21.18.54_bb5d16ef.jpg" alt="Boating">
+            </div>
+            <div class="photo-item" data-category="activities">
+                <img src="photos/photos/WhatsApp Image 2025-06-15 at 21.19.00_eecde775.jpg" alt="Zipline">
+            </div>
+            <div class="photo-item" data-category="activities">
+                <img src="photos/photos/WhatsApp Image 2025-06-15 at 21.19.36_d74f0e5b.jpg" alt="Boating">
+            </div>
+
+            <!-- Nature Photos -->
+            <div class="photo-item" data-category="nature">
+                <img src="photos/photos/IMG-20250613-WA0056.jpg" alt="Plantation walk">
+            </div>
+            <div class="photo-item" data-category="nature">
+                <img src="photos/photos/IMG-20250613-WA0050.jpg" alt="Nature">
+            </div>
+            <div class="photo-item" data-category="nature">
+                <img src="photos/photos/IMG-20250613-WA0054.jpg" alt="Nature">
+            </div>
+            <div class="photo-item" data-category="nature">
+                <img src="photos/photos/IMG-20250613-WA0061.jpg" alt="Garden Area">
+            </div>
+            <div class="photo-item" data-category="rooms">
+                <img src="photos/room/IMG-20250613-WA0025.jpg" alt="Modern washroom">
+            </div>
+            <div class="photo-item" data-category="nature">
+                <img src="photos/photos/IMG-20250613-WA0064.jpg" alt="Plantation Walk">
+            </div>
+
+            <!-- Video Items -->
+            <div class="video-item" data-category="videos">
+                <img class="video-thumbnail" src="photos/video Thumbnails/jeepride.jpg" alt="Jeep Ride">
+                <i class="fas fa-play-circle video-play-icon"></i>
+                <video class="video-source" style="display:none;" controls>
+                    <source src="photos/videos/jeepride.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+            
+            <div class="video-item" data-category="videos">
+                <img class="video-thumbnail" src="photos/video Thumbnails/Night_veiw.jpg" alt="Night View">
+                <i class="fas fa-play-circle video-play-icon"></i>
+                <video class="video-source" style="display:none;" controls>
+                    <source src="photos/videos/nightview.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close">&times;</span>
+        <div class="lightbox-content">
+            <img id="lightbox-img" src="" alt="" style="display:none;">
+            <video id="lightbox-video" class="lightbox-video" controls style="display:none;">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+        <div class="lightbox-nav">
+            <button id="lightbox-prev"><i class="fas fa-chevron-left"></i></button>
+            <button id="lightbox-next"><i class="fas fa-chevron-right"></i></button>
+        </div>
+    </div>
+
+    <footer class="custom-footer">
+        <div class="footer-content">
+            <h2 class="footer-logo">CoffeeInn</h2>
+            <p class="footer-tagline">Serving warmth in every cup.</p>
+            
+            <div class="footer-nav">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="#contact">Contact</a>
+            </div>
+            
+            <div class="footer-social">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+            
+            <div class="footer-bottom">
+                © 2025 CoffeeInn. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+        <script>
+    // Mobile Menu Toggle
+    const mobileMenu = document.getElementById('mobile-menu');
+    const navLinks = document.querySelector('.nav-links');
+
+    mobileMenu.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+        mobileMenu.classList.toggle('active');
+    });
+
+    // Close menu when clicking on a link
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            navLinks.classList.remove('active');
+            mobileMenu.classList.remove('active');
+        });
+    });
+
+    // Close menu when clicking outside navbar on mobile
+    document.addEventListener('click', (event) => {
+        if (navLinks.classList.contains('active')) {
+            if (!navLinks.contains(event.target) && !mobileMenu.contains(event.target)) {
+                navLinks.classList.remove('active');
+                mobileMenu.classList.remove('active');
+            }
+        }
+    });
+
+    // Gallery Filtering
+    const categoryBtns = document.querySelectorAll('.category-btn');
+    const mediaItems = document.querySelectorAll('.photo-item, .video-item');
+
+    categoryBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            categoryBtns.forEach(btn => btn.classList.remove('active'));
+            btn.classList.add('active');
+
+            const category = btn.dataset.category;
+
+            mediaItems.forEach(item => {
+                if (category === 'all' || item.dataset.category === category) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+    });
+
+    // Lightbox functionality
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    let lightboxVideo = document.getElementById('lightbox-video'); // use let so we can replace it
+    const lightboxClose = document.querySelector('.lightbox-close');
+    const lightboxPrev = document.getElementById('lightbox-prev');
+    const lightboxNext = document.getElementById('lightbox-next');
+
+    const photos = Array.from(document.querySelectorAll('.photo-item img'));
+    const videos = Array.from(document.querySelectorAll('.video-item'));
+    const allMedia = [...photos, ...videos];
+    let currentMediaIndex = 0;
+    let isVideo = false;
+
+    // Open lightbox for photos
+    photos.forEach((photo, index) => {
+        photo.parentElement.addEventListener('click', () => {
+            currentMediaIndex = index;
+            isVideo = false;
+            lightboxImg.src = photo.src;
+            lightboxImg.style.display = 'block';
+            lightboxVideo.style.display = 'none';
+            lightbox.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        });
+    });
+
+    // Open lightbox for videos
+    videos.forEach((video, index) => {
+        video.addEventListener('click', () => {
+            currentMediaIndex = photos.length + index;
+            isVideo = true;
+
+            const newVideo = document.createElement('video');
+            newVideo.controls = true;
+            newVideo.classList.add('lightbox-video');
+            newVideo.style.display = 'block';
+
+            const source = video.querySelector('source').cloneNode(true);
+            newVideo.appendChild(source);
+
+            // Replace old video element
+            lightboxVideo.parentNode.replaceChild(newVideo, lightboxVideo);
+            lightboxVideo = newVideo;
+
+            lightboxImg.style.display = 'none';
+            lightbox.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+
+            setTimeout(() => {
+                newVideo.play();
+            }, 300);
+        });
+    });
+
+    // Close lightbox
+    lightboxClose.addEventListener('click', () => {
+        if (isVideo && lightboxVideo) {
+            lightboxVideo.pause();
+            lightboxVideo.currentTime = 0;
+        }
+        lightbox.style.display = 'none';
+        document.body.style.overflow = 'auto';
+    });
+
+    // Click outside media to close
+    lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) {
+            if (isVideo && lightboxVideo) {
+                lightboxVideo.pause();
+                lightboxVideo.currentTime = 0;
+            }
+            lightbox.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+    });
+
+    // Navigation
+    lightboxPrev.addEventListener('click', (e) => {
+        e.stopPropagation();
+        navigateMedia(-1);
+    });
+
+    lightboxNext.addEventListener('click', (e) => {
+        e.stopPropagation();
+        navigateMedia(1);
+    });
+
+    function navigateMedia(direction) {
+        if (isVideo && lightboxVideo) {
+            lightboxVideo.pause();
+            lightboxVideo.currentTime = 0;
+        }
+
+        currentMediaIndex = (currentMediaIndex + direction + allMedia.length) % allMedia.length;
+        const mediaItem = allMedia[currentMediaIndex];
+
+        if (mediaItem.classList && mediaItem.classList.contains('video-item')) {
+            // It's a video
+            isVideo = true;
+
+            const newVideo = document.createElement('video');
+            newVideo.controls = true;
+            newVideo.classList.add('lightbox-video');
+            newVideo.style.display = 'block';
+
+            const source = mediaItem.querySelector('source').cloneNode(true);
+            newVideo.appendChild(source);
+
+            lightboxVideo.parentNode.replaceChild(newVideo, lightboxVideo);
+            lightboxVideo = newVideo;
+
+            lightboxImg.style.display = 'none';
+            setTimeout(() => {
+                newVideo.play();
+            }, 300);
+        } else {
+            // It's a photo
+            isVideo = false;
+            lightboxImg.src = mediaItem.src;
+            lightboxImg.style.display = 'block';
+            lightboxVideo.style.display = 'none';
+        }
+    }
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+        if (lightbox.style.display === 'flex') {
+            if (e.key === 'Escape') {
+                if (isVideo && lightboxVideo) {
+                    lightboxVideo.pause();
+                    lightboxVideo.currentTime = 0;
+                }
+                lightbox.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            } else if (e.key === 'ArrowLeft') {
+                navigateMedia(-1);
+            } else if (e.key === 'ArrowRight') {
+                navigateMedia(1);
+            }
+        }
+    });
+</script>
+
+</body>
+</html>

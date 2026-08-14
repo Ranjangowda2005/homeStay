@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Coffee Inn Homestay | Sakleshpur</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* Base Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #464933;
+      color: #ffffff;
+      line-height: 1.6;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    
+    .btn {
+      padding: 0.75rem 1.75rem;
+      border-radius: 30px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: background-color 0.3s ease;
+      text-align: center;
+      display: inline-block;
+      text-decoration: none;
+    }
+    
+    .btn-primary {
+      background-color: #7a7a52;
+      color: #f4f1ea;
+    }
+    
+    .btn-primary:hover {
+      background-color: #5a5a3d;
+    }
+    
+    /* Header Styles */
+    header {
+      background-color: #ffffff;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #5a5a3d;
+    }
+    
+    .nav-links {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .nav-links li {
+      position: relative;
+    }
+    
+    .nav-links li a {
+      padding: 0.75rem 1rem;
+      display: block;
+      color: #5a5a3d;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border-radius: 4px;
+      text-decoration: none;
+    }
+    
+    .nav-links li a:hover,
+    .nav-links li a.active {
+      background-color: #f0f1e8;
+      color: #3a4a1a;
+    }
+    
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      padding: 0.5rem;
+      z-index: 1001;
+    }
+    
+    .menu-toggle .bar {
+      height: 3px;
+      width: 25px;
+      background-color: #5a5a3d;
+      margin: 3px 0;
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+    
+    /* About Hero Section */
+    .about-hero {
+      height: 60vh;
+      background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                  url('assets/about-hero.jpg') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+    }
+    
+    .hero-content h1 {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    }
+    
+    .hero-content p {
+      font-size: 1.5rem;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+    }
+    
+    /* Main About Content */
+    .about-main {
+      background-color: transparent;
+      padding: 4rem 0;
+    }
+    
+    .about-intro h2 {
+      font-size: 2.5rem;
+      color: #ffffff;
+      margin-bottom: 2rem;
+      text-align: center;
+      position: relative;
+    }
+    
+    .about-intro h2::after {
+      content: '';
+      display: block;
+      width: 100px;
+      height: 4px;
+      background-color: #7a7a52;
+      margin: 1rem auto 2rem;
+    }
+    
+    .about-intro p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #ffffff;
+      margin-bottom: 1.5rem;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    .about-image-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin: 3rem 0;
+    }
+    
+    .image-item {
+      height: 250px;
+      background-size: cover;
+      background-position: center;
+      border-radius: 8px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+    
+    .image-item:hover {
+      transform: translateY(-5px);
+    }
+    
+    .about-details {
+      max-width: 900px;
+      margin: 0 auto 4rem;
+    }
+    
+.about-details h3 {
+      font-size: 1.8rem;
+      color: #ffffff;
+      margin: 2rem 0 1rem;
+      position: relative;
+      padding-left: 1rem;
+    }
+    
+    .about-details h3::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      height: 70%;
+      width: 5px;
+      background-color: #7a7a52;
+    }
+    
+    .about-details p {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: #ffffff;
+      margin-bottom: 1.5rem;
+    }
+    
+    .closing {
+      font-style: italic;
+      font-weight: 500;
+      color: #5a5a3d;
+    }
+    
+    /* Features Section */
+    .about-features {
+      margin: 4rem 0;
+    }
+    
+    .about-features h2 {
+      text-align: center;
+      font-size: 2.2rem;
+      color: #ffffff;
+      margin-bottom: 3rem;
+      position: relative;
+    }
+    
+    .about-features h2::after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 4px;
+      background-color: #7a7a52;
+      margin: 1rem auto 0;
+    }
+    
+    .features-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+    }
+    
+    .feature-column {
+      flex: 1;
+      min-width: 280px;
+      max-width: 350px;
+    }
+    
+    .feature-card {
+      background-color: white;
+      border-radius: 10px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      transition: transform 0.3s ease;
+    }
+    
+    .feature-card:hover {
+      transform: translateY(-10px);
+    }
+    
+    .feature-card i {
+      font-size: 2.5rem;
+      color: #7a7a52;
+      margin-bottom: 1.5rem;
+      display: inline-block;
+    }
+    
+    .feature-card h4 {
+      font-size: 1.3rem;
+      color: #5a5a3d;
+      margin-bottom: 1rem;
+    }
+    
+    .feature-card ul {
+      list-style-type: none;
+      padding-left: 0;
+    }
+    
+    .feature-card ul li {
+      padding: 0.5rem 0;
+      color: #3e3a36;
+      position: relative;
+      padding-left: 1.5rem;
+    }
+    
+    .feature-card ul li::before {
+      content: '•';
+      color: #7a7a52;
+      font-weight: bold;
+      position: absolute;
+      left: 0;
+    }
+    
+    /* Call to Action */
+    .about-cta {
+      background-color: #5a5a3d;
+      color: white;
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+    
+    .about-cta h2 {
+      font-size: 2.5rem;
+      margin-bottom: 2rem;
+    }
+    
+    .about-cta .btn {
+      font-size: 1.2rem;
+      padding: 1rem 2.5rem;
+    }
+    
+    /* Footer Styles */
+    .custom-footer {
+      background-color: #12100E;
+      color: #EFE2C8;
+      padding: 60px 20px;
+      font-family: 'Georgia', serif;
+      text-align: center;
+    }
+    
+    .footer-logo {
+      font-size: 36px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    
+    .footer-tagline {
+      font-size: 16px;
+      margin-bottom: 30px;
+      color: #EFE2C8;
+    }
+    
+    .footer-nav {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+    
+    .footer-nav a {
+      color: #EFE2C8;
+      text-decoration: none;
+      font-size: 16px;
+      transition: opacity 0.3s;
+    }
+    
+    .footer-nav a:hover {
+      opacity: 0.7;
+    }
+    
+    .footer-social {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-bottom: 30px;
+    }
+    
+    .footer-social a {
+      color: #EFE2C8;
+      font-size: 20px;
+      transition: opacity 0.3s;
+    }
+    
+    .footer-social a:hover {
+      opacity: 0.7;
+    }
+    
+    .footer-bottom {
+      font-size: 14px;
+      color: #EFE2C8;
+      opacity: 0.8;
+    }
+    
+    /* Responsive Styles */
+    @media (max-width: 768px) {
+      .nav-links {
+        position: fixed;
+        top: 0;
+        left: -100%;
+        width: 80%;
+        height: 100vh;
+        background-color: #ffffff;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        padding: 2rem;
+        transition: left 0.3s ease;
+        box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+        z-index: 1000;
+        gap: 1rem;
+      }
+      
+      .nav-links.active {
+        left: 0;
+      }
+      
+      .nav-links li {
+        width: 100%;
+      }
+      
+      .nav-links li a {
+        padding: 1rem;
+        border-bottom: 1px solid #f0f1e8;
+        border-radius: 0;
+      }
+      
+      .menu-toggle {
+        display: flex;
+      }
+      
+      .hero-content h1 {
+        font-size: 2.5rem;
+      }
+      
+      .hero-content p {
+        font-size: 1.2rem;
+      }
+      
+      .about-image-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .about-intro h2 {
+        font-size: 2rem;
+      }
+      
+      .about-details h3 {
+        font-size: 1.5rem;
+      }
+      
+      .about-cta h2 {
+        font-size: 2rem;
+      }
+      
+      .footer-nav {
+        flex-direction: column;
+        gap: 15px;
+      }
+      
+      .footer-social {
+        gap: 20px;
+      }
+      
+      .footer-logo {
+        font-size: 28px;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .feature-column {
+        min-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+            <div class="logo">
+                <img src="./assets/logo.jpg" alt="Coffee Inn Logo" style="height: 50px; width: auto;" />
+            </div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html" class="active">About Us</a></li>
+        <li><a href="gallery.html"><i class="fas fa-camera"></i> Gallery</a></li>
+      </ul>
+      <div class="menu-toggle" id="mobile-menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="about-hero">
+        <div  class="hero-content">
+        <h1>Our Story</h1>
+        <p>Discover the essence of Coffee Inn Homestay</p>
+      </div></div>
+    </section>
+
+    <!-- Main About Content -->
+    <section class="about-main">
+      <div class="container">
+        <div class="about-intro">
+          <h2>Welcome to Coffee Inn Homestay</h2>
+          <p>Where the aroma of fresh coffee beans blends seamlessly with the tranquillity of nature. Nestled amidst the verdant hills of Sakleshpur, Karnataka, our homestay offers a unique escape into the heart of a thriving plantation of coffee, cardamom, pepper, and rubber. Situated at a comfortable altitude of 3700 feet above sea level, we provide a refreshing retreat from the bustle of city life.</p>
+          
+          <p>At Coffee Inn, we believe in offering more than just a place to stay; we offer an experience. Our aim is to provide a warm, personalized, and authentic homestay experience, making you feel not just like a guest, but a part of our extended family. Many of our visitors describe it as a "friend's place," a testament to the friendly and attentive service provided by our dedicated team and caring owner.</p>
+        </div>
+
+        <div class="about-image-grid">
+          <div class="image-item" style="background-image: url('assets/home\ page\ photo1.jpg');"></div>
+          <div class="image-item" style="background-image: url('assets/home\ page\ photo\ 2.jpg');"></div>
+          <div class="image-item" style="background-image: url('assets/home\ page\ photo\ 3.jpg');"></div>
+        </div>
+
+        <div class="about-details">
+          <h3>A Home Away From Home</h3>
+          <p>Our accommodations are designed with your comfort in mind. Beyond the comforts of your room, Coffee Inn Homestay is a hub of activities waiting to be explored. Step outside and breathe in the fresh, crisp air as you wander through our sprawling plantations. For the adventurous spirit, we offer thrilling jeep rides that take you through scenic trails. Dive into excitement with our water sports facilities, including boating and an exhilarating water landing zip line. Get a taste of local fun with a lively game of mud volleyball. Evenings come alive with the crackling warmth of a campfire under the starry sky, perfect for sharing stories and creating lasting memories.</p>
+          
+          <h3>Culinary Delights</h3>
+          <p>Indulge your taste buds with our authentic 'Malnad style' buffet food. Prepared with fresh, local ingredients, our meals promise a hygienic and delicious culinary journey that truly reflects the regional flavours.</p>
+          
+          <h3>Relaxation & Amenities</h3>
+          <p>For those seeking relaxation, our homestay offers ample opportunities to unwind. Enjoy the serenity of our lush garden, find a quiet corner in the shared lounge, or soak in the refreshing air. We also provide BBQ facilities for those who enjoy grilling and outdoor dining. Stay connected with complimentary Wi-Fi throughout the property, and rest assured with ample parking available.</p>
+          
+          <p class="closing">At Coffee Inn Homestay, every detail is crafted to ensure a memorable and rejuvenating escape, allowing you to connect with nature, experience local culture, and create cherished moments. We look forward to welcoming you to our little slice of paradise in Sakleshpur.</p>
+        </div>
+
+        <!-- Features Section -->
+        <div class="about-features">
+          <h2>Our Facilities</h2>
+          <div class="features-container">
+            <div class="feature-column">
+              <div class="feature-card">
+                <i class="fas fa-bed"></i>
+                <h4>Accommodations</h4>
+                <ul>
+                  <li>5 Private Rooms</li>
+                  <li>3 Private Cottages</li>
+                  <li>Spacious Tent Stays</li>
+                </ul>
+              </div>
+              
+              <div class="feature-card">
+                <i class="fas fa-utensils"></i>
+                <h4>Dining</h4>
+                <ul>
+                  <li>Home Cook Buffet Food</li>
+                  <li>Authentic Malnad Cuisine</li>
+                </ul>
+              </div>
+            </div>
+            
+            <div class="feature-column">
+              <div class="feature-card">
+                <i class="fas fa-water"></i>
+                <h4>Water Activities</h4>
+                <ul>
+                  <li>Boating</li>
+                  <li>Water Landing Zipline</li>
+                  <li>Swimming in Natural Lake</li>
+                </ul>
+              </div>
+              
+              <div class="feature-card">
+                <i class="fas fa-wifi"></i>
+                <h4>Amenities</h4>
+                <ul>
+                  <li>High Speed WiFi</li>
+                  <li>Ample Parking</li>
+                  <li>Shared Lounge</li>
+                </ul>
+              </div>
+            </div>
+            
+            <div class="feature-column">
+              <div class="feature-card">
+                <i class="fas fa-fire"></i>
+                <h4>Outdoor Activities</h4>
+                <ul>
+                  <li>Campfire</li>
+                  <li>Mud Volleyball</li>
+                  <li>Jeep Ride</li>
+                  <li>Plantation Walks</li>
+                </ul>
+              </div>
+              
+              <div class="feature-card">
+                <i class="fas fa-leaf"></i>
+                <h4>Nature</h4>
+                <ul>
+                  <li>Coffee Plantation</li>
+                  <li>Pepper, Cardamom </li>
+                  <li>Lush Gardens</li>
+
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="about-cta">
+      <div class="container">
+        <h2>Ready for Your Coffee Inn Experience?</h2>
+        <a href="https://wa.me/8277712313?text=Hello%2C%0AI%20would%20like%20to%20know%20more%20about%20CoffeeInn%20Homestay." class="btn btn-primary">Book Your Stay</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="custom-footer">
+    <div class="footer-content">
+      <!-- Logo and Tagline -->
+      <h2 class="footer-logo">CoffeeInn</h2>
+      <p class="footer-tagline">Serving warmth in every cup.</p>
+
+      <!-- Navigation Links -->
+      <div class="footer-nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <!-- Social Icons -->
+      <div class="footer-social">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+      </div>
+
+      <!-- Copyright -->
+      <div class="footer-bottom">
+        © 2025 CoffeeInn. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile Menu Toggle
+    const mobileMenu = document.getElementById('mobile-menu');
+    const navLinks = document.querySelector('.nav-links');
+    
+    mobileMenu.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+      mobileMenu.classList.toggle('active');
+    });
+    
+    // Close menu when clicking on a link
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+        mobileMenu.classList.remove('active');
+      });
+    });
+
+    // Close menu when clicking outside navbar on mobile
+    document.addEventListener('click', (event) => {
+      if (navLinks.classList.contains('active')) {
+        if (!navLinks.contains(event.target) && !mobileMenu.contains(event.target)) {
+          navLinks.classList.remove('active');
+          mobileMenu.classList.remove('active');
+        }
+      }
+    });
+    
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          window.scrollTo({
+            top: targetElement.offsetTop - 80,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
